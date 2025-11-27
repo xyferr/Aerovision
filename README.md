@@ -2,6 +2,35 @@
 
 A web-based application for classifying aerial and ground objects from Range-Doppler (RD) radar images using a CNN + Temporal Attention Network architecture.
 
+---
+
+## 👥 Team
+
+| Role | Name |
+|------|------|
+| **Lead ML & Backend Dev** | Rohit Yadav |
+| **ML Dev** | Shreyansh Rao |
+| **Mentor** | Dr. Jaishree Jain |
+
+---
+
+## 🖼️ Demo
+
+<table>
+  <tr>
+    <td align="center"><strong>Landing Page</strong></td>
+    <td align="center"><strong>Upload Image & Data</strong></td>
+    <td align="center"><strong>Classification Result</strong></td>
+  </tr>
+  <tr>
+    <td><img src="Project/images/Screenshot%202025-11-27%20092737.png" width="280"/></td>
+    <td><img src="Project/images/Screenshot%202025-11-27%20092802.png" width="280"/></td>
+    <td><img src="Project/images/Screenshot%202025-11-27%20092841.png" width="280"/></td>
+  </tr>
+</table>
+
+---
+
 ## 🎯 Features
 
 - **4-Class Object Classification**
