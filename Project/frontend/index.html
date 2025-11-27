@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroVision - Radar Object Classification</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-radar"></i>
+                <span>AeroVision</span>
+            </div>
+            <nav class="nav">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#classify">Classify</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Intelligent Radar Object Classification</h1>
+                <p>Advanced CNN + Temporal Attention Network for classifying aerial and ground objects from Range-Doppler images with jamming detection capabilities.</p>
+                <div class="hero-buttons">
+                    <a href="#classify" class="btn btn-primary">Start Classification</a>
+                    <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="radar-animation">
+                    <div class="radar-sweep"></div>
+                    <div class="radar-target target-1"></div>
+                    <div class="radar-target target-2"></div>
+                    <div class="radar-target target-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <h2>Classification Categories</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon drone">
+                        <i class="fas fa-drone"></i>
+                    </div>
+                    <h3>Drone</h3>
+                    <p>Small unmanned aerial vehicles (UAVs) detection and classification</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bird">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <h3>Bird</h3>
+                    <p>Flying birds with similar radar cross-section to small drones</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon aircraft">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Aircraft</h3>
+                    <p>Larger manned aerial vehicles and commercial aircraft</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon vehicle">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Ground Vehicle</h3>
+                    <p>Ground-based vehicles including cars and trucks</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Input</h3>
+                        <p>Upload Range-Doppler images or radar data sequences</p>
+                    </div>
+                </div>
+                <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="pipeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>CNN Feature Extraction</h3>
+                        <p>Deep learning extracts spatial features from each frame</p>
+                    </div>
+                </div>
+                <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="pipeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Temporal Attention</h3>
+                        <p>Attention mechanism weighs importance of each frame</p>
+                    </div>
+                </div>
+                <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="pipeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Classification</h3>
+                        <p>Dual-head classifier outputs object class & jamming detection</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classification Section -->
+        <section id="classify" class="classify-section">
+            <h2>Classify Your Data</h2>
+            <p class="section-subtitle">Upload Range-Doppler images or radar data for instant classification</p>
+            
+            <div class="upload-container">
+                <!-- Upload Type Tabs -->
+                <div class="upload-tabs">
+                    <button class="tab-btn active" data-tab="image">
+                        <i class="fas fa-image"></i>
+                        Image Upload
+                    </button>
+                    <button class="tab-btn" data-tab="radar">
+                        <i class="fas fa-broadcast-tower"></i>
+                        Radar Data
+                    </button>
+                </div>
+
+                <!-- Image Upload Area -->
+                <div id="image-upload" class="upload-area active">
+                    <div class="dropzone" id="image-dropzone">
+                        <div class="dropzone-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drag & Drop Range-Doppler Images</h3>
+                            <p>or click to browse files</p>
+                            <span class="file-types">Supports: PNG, JPG, JPEG, BMP</span>
+                        </div>
+                        <input type="file" id="image-input" accept="image/*" multiple hidden>
+                    </div>
+                    <div class="preview-container" id="image-preview"></div>
+                </div>
+
+                <!-- Radar Data Upload Area -->
+                <div id="radar-upload" class="upload-area">
+                    <div class="dropzone" id="radar-dropzone">
+                        <div class="dropzone-content">
+                            <i class="fas fa-database"></i>
+                            <h3>Drag & Drop Radar Data Files</h3>
+                            <p>or click to browse files</p>
+                            <span class="file-types">Supports: CSV, NPY, JSON</span>
+                        </div>
+                        <input type="file" id="radar-input" accept=".csv,.npy,.json" multiple hidden>
+                    </div>
+                    <div class="preview-container" id="radar-preview"></div>
+                </div>
+
+                <!-- Classify Button -->
+                <button class="btn btn-classify" id="classify-btn" disabled>
+                    <i class="fas fa-search"></i>
+                    Classify
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-container" id="results-container" style="display: none;">
+                <h3>Classification Results</h3>
+                <div class="results-grid">
+                    <!-- Primary Classification -->
+                    <div class="result-card primary">
+                        <div class="result-header">
+                            <i class="fas fa-crosshairs"></i>
+                            <span>Detected Object</span>
+                        </div>
+                        <div class="result-value" id="detected-class">--</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidence-fill"></div>
+                        </div>
+                        <span class="confidence-text" id="confidence-text">Confidence: --%</span>
+                    </div>
+
+                    <!-- Jamming Detection -->
+                    <div class="result-card secondary">
+                        <div class="result-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Jamming Status</span>
+                        </div>
+                        <div class="jamming-status" id="jamming-status">
+                            <div class="status-indicator"></div>
+                            <span>--</span>
+                        </div>
+                        <span class="jamming-confidence" id="jamming-confidence">Probability: --%</span>
+                    </div>
+                </div>
+
+                <!-- Class Probabilities -->
+                <div class="probabilities-section">
+                    <h4>Class Probabilities</h4>
+                    <div class="probability-bars">
+                        <div class="prob-item">
+                            <span class="prob-label"><i class="fas fa-drone"></i> Drone</span>
+                            <div class="prob-bar"><div class="prob-fill drone" id="prob-drone"></div></div>
+                            <span class="prob-value" id="prob-drone-val">--%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span class="prob-label"><i class="fas fa-dove"></i> Bird</span>
+                            <div class="prob-bar"><div class="prob-fill bird" id="prob-bird"></div></div>
+                            <span class="prob-value" id="prob-bird-val">--%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span class="prob-label"><i class="fas fa-plane"></i> Aircraft</span>
+                            <div class="prob-bar"><div class="prob-fill aircraft" id="prob-aircraft"></div></div>
+                            <span class="prob-value" id="prob-aircraft-val">--%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span class="prob-label"><i class="fas fa-car"></i> Ground Vehicle</span>
+                            <div class="prob-bar"><div class="prob-fill vehicle" id="prob-vehicle"></div></div>
+                            <span class="prob-value" id="prob-vehicle-val">--%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attention Weights Visualization -->
+                <div class="attention-section" id="attention-section" style="display: none;">
+                    <h4>Temporal Attention Weights</h4>
+                    <p class="attention-info">Frame importance in classification decision</p>
+                    <div class="attention-viz" id="attention-viz"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-radar"></i>
+                    <span>AeroVision</span>
+                </div>
+                <p>CNN + Temporal Attention Network for Radar Object Classification</p>
+                <p class="footer-note">Based on research: Robust Radar-Based Object Classification with Jamming Resilience</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processing...</p>
+            <span class="loading-step" id="loading-step">Extracting features...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
